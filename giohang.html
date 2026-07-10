@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINDY BAKERY - Tiệm Bánh Ngọt Ngào</title>
+    <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    
+    <!-- Header: Logo, Tìm kiếm, Đăng nhập -->
+    
+    <header>
+        <div class="container header-grid">
+           <a href="index.html" class="logo-sindy">
+    <img src="images/lugu.png" alt="Logo Sindy Bakery" class="logo-img">
+    
+    <div class="logo-text-group">
+        <span class="logo-text-1">Sindy</span>
+        <span class="logo-text-2">Bakery</span>
+    </div>
+</a>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Tìm kiếm bánh ngon...">
+                <button onclick="executeSearch()">Tìm kiếm</button>
+            </div>
+            
+            <div class="user-actions">
+               <a href="#" class="login-link" onclick="openLogin()">
+    <i class="fa-solid fa-user"></i> Đăng nhập
+</a>
+                <a href="giohang.html" class="cart-link">
+    <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+</a>
+            </div>
+        </div>
+    </header>
+	 <nav>
+        <ul class="container">
+            <li><a href="index.html">Trang chủ</a></li>
+			<li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+            <li><a href="tintuc.html">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+
+	<main style="width: 85%; max-width: 1200px; margin: 40px auto 80px auto;">
+    <h1 style="text-align: center; color: #f1c27d; margin-bottom: 30px; text-transform: uppercase;">Giỏ Hàng Của Bạn</h1>
+    
+    <div class="cart-wrapper" style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); color: #333;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+            <thead>
+                <tr style="border-bottom: 2px solid #5d4037; color: #5d4037; font-weight: bold;">
+                    <th style="padding: 10px;">Sản phẩm</th>
+                    <th style="padding: 10px;">Giá tiền</th>
+                    <th style="padding: 10px; text-align: center;">Số lượng</th>
+                    <th style="padding: 10px; text-align: right;">Tổng cộng</th>
+                    <th style="padding: 10px; text-align: center;">Thao tác</th>
+                </tr>
+            </thead>
+            <tbody  id="cart-table-body">
+                
+            </tbody>
+        </table>
+
+        <div style="display: flex; flex-direction: column; align-items: flex-end; margin-top: 30px; border-top: 2px solid #eee; padding-top: 20px;">
+            <h3>Tổng tiền hóa đơn: <span id="cart-total-price" style="color: #ff9500; font-size: 1.6rem;">0đ</span></h3>
+            <button onclick="checkoutAlert()" style="background: #d2691e; color: white; border: none; padding: 12px 35px; border-radius: 5px; font-weight: bold; font-size: 1.05rem; cursor: pointer; transition: background 0.2s;">
+                Tiến Hành Thanh Toán
+            </button>
+        </div>
+		<div style="display: flex; gap: 15px; margin-top: 20px;">
+    <a href="sanpham.html" style="background: #5d4037; color: white; text-decoration: none; padding: 12px 25px; border-radius: 5px; font-weight: bold; font-size: 1.05rem; transition: background 0.2s;">
+        <i class="fa-solid fa-arrow-left"></i> Tiếp Tục Mua Sắm
+    </a>
+    
+</div>
+    </div>
+</main>
+	
+	<div id="loginModal" class="auth-modal" style="display: none;">
+    <div class="auth-modal-box">
+        <span class="close-auth" onclick="closeLogin()">&times;</span>
+        <h3>Đăng Nhập Thành Viên</h3>
+        <form onsubmit="handleLogin(event)">
+            <div class="auth-group">
+                <label>Tên tài khoản hoặc Email:</label>
+                <input type="text" id="login-user" placeholder="Nhập email của bạn..." required>
+            </div>
+            <div class="auth-group">
+                <label>Mật khẩu:</label>
+                <input type="password" id="login-pass" placeholder="Nhập mật khẩu..." required>
+            </div>
+            <button type="submit" class="auth-btn">Đăng Nhập Ngay</button>
+        </form>
+        <p class="auth-switch">Chưa có tài khoản? <a href="#" onclick="alert('Tính năng đăng ký đang bảo trì!')">Đăng ký ngay</a></p>
+    </div>
+</div>
+	
+	<footer>
+		<footer>
+        <div class="container footer-grid-main">
+            
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <p class="footer-about">Chào mừng bạn đến với Sindy Bakery - "ngôi nhà hương vị" dành cho những tâm hồn yêu bánh. Chúng tôi theo đuổi những chiếc bánh thơm ngon, cân bằng vị ngọt, tôn vinh nguyên liệu sạch bằng tinh thần sáng tạo và sự chỉn chu trong từng chi tiết nhỏ.</p>
+                
+                <h4>HÌNH THỨC THANH TOÁN</h4>
+                <div class="payment-methods">
+                    <span class="pay-icon">💵 Tiền mặt</span>
+                    <span class="pay-icon">🏦 Chuyển khoản</span>
+                    <span class="pay-icon">💳 Visa / Master</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>THÔNG TIN</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8;">Công ty Cổ phần Sindy Bakery chuyên sản xuất và cung cấp các dòng bánh tươi và quà tặng cao cấp, hướng đến trải nghiệm vị giác tinh tế.</p>
+                
+                <ul class="footer-contact-list">
+                    <li>📍 123 Đường 30/4, Phường Rạch Dừa, TP.HCM</li>
+                    <li>⏰ 8h - 22h (Từ Thứ 2 đến Chủ Nhật)</li>
+                    <li>📞 1800 1057 (Miễn phí cuộc gọi)</li>
+                    <li>✉️ contact@sindybakery.com.vn</li>
+                </ul>
+
+                <h4>THEO DÕI CHÚNG TÔI</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-item">🔵 Facebook</a>
+                    <a href="#" class="social-item">🔴 Instagram</a>
+                    <a href="#" class="social-item">⚫ TikTok</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH VÀ HƯỚNG DẪN</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#">Chính sách Hỗ trợ Khách hàng</a></li>
+                    <li><a href="#">Chính sách Khách hàng thân thiết</a></li>
+                    <li><a href="#">Chính sách Bảo mật</a></li>
+                    <li><a href="#">Hướng dẫn về Sản phẩm</a></li>
+                    <li><a href="#">Hướng dẫn Đặt hàng & Thanh toán</a></li>
+                    <li><a href="#">Hướng dẫn Giao hàng</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-copyright">
+            <p>Bản quyền thuộc về <strong>Sindy Bakery</strong>.</p>
+        </div>
+    </footer>
+		
+        <p>&copy; Đào Thanh Thanh CD25TKDH</p>
+    </footer>
+	
+	<script>
+   
+	
+document.addEventListener("DOMContentLoaded", function() {
+    // 1. Tìm đúng 2 vùng hiển thị trên giao diện của bồ
+    var vungGioHang = document.getElementById("cart-table-body");
+    var vungTongTien = document.getElementById("cart-total-price");
+
+    // 2. Lấy dữ liệu bánh đã mua từ bộ nhớ máy ra
+    var duLieu = localStorage.getItem("sanPhamDuocMua");
+
+    if (duLieu && duLieu !== "undefined" && duLieu !== "null") {
+        var sanPham = JSON.parse(duLieu);
+
+        // 3. Đổ dữ liệu sản phẩm vào bảng
+        if (vungGioHang) {
+            vungGioHang.innerHTML = `
+                <tr class="cart-item" style="border-bottom: 1px solid #ddd;">
+                    <td style="padding: 15px 10px; display: flex; align-items: center; gap: 15px;">
+                        <img src="${sanPham.hinh}" alt="${sanPham.ten}" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                        <span style="font-weight: bold; color: #5d4037;">${sanPham.ten}</span>
+                    </td>
+                    <td style="padding: 15px 10px; text-align: center; color: #d2691e; font-weight: bold;">
+                        ${sanPham.gia}
+                    </td>
+                    <td style="padding: 15px 10px; text-align: center;">
+                        1
+                    </td>
+                    <td style="padding: 15px 10px; text-align: center; color: #d2691e; font-weight: bold;">
+                        ${sanPham.gia}
+                    </td>
+                </tr>
+            `;
+        }
+
+        // 4. Cập nhật lại tổng tiền hóa đơn chính xác theo món hàng
+        if (vungTongTien) {
+            vungTongTien.textContent = sanPham.gia;
+        }
+
+    } else {
+        // Nếu bộ nhớ trống (Chưa bấm mua gì hết)
+        if (vungGioHang) {
+            vungGioHang.innerHTML = "<tr><td colspan='4' style='text-align:center; padding: 30px; color: #666;'>Giỏ hàng của bồ đang trống rỗng hà! 🥐</td></tr>";
+        }
+        if (vungTongTien) {
+            vungTongTien.textContent = "0đ";
+        }
+    }
+});
+		
+</script>
+		
+	
+	</body>
+</html>

@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin Tức & Bí Quyết - SINDY BAKERY</title>
+    <link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+</head>
+<body>
+    
+   <header>
+        <div class="container header-grid">
+            <a href="index.html" class="logo-sindy">
+    <img src="images/lugu.png" alt="Logo Sindy Bakery" class="logo-img">
+    
+    <div class="logo-text-group">
+        <span class="logo-text-1">Sindy</span>
+        <span class="logo-text-2">Bakery</span>
+    </div>
+</a>
+            
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Tìm kiếm bánh ngon...">
+                <button onclick="executeSearch()">Tìm kiếm</button>
+            </div>
+            
+            <div class="user-actions">
+               <a href="#" class="login-link" onclick="openLogin()">
+    <i class="fa-solid fa-user"></i> Đăng nhập
+</a>
+                <a href="giohang.html" class="cart-link">
+    <i class="fa-solid fa-cart-shopping"></i> Giỏ hàng
+</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="loginModal" class="login-modal">
+        <div class="login-box">
+            <span class="close-btn" onclick="closeLogin()">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <input type="text" placeholder="Tên đăng nhập hoặc Email">
+            <input type="password" placeholder="Mật khẩu">
+            <button onclick="submitLogin()">Đăng nhập ngay</button>
+        </div>
+    </div>
+
+    <!-- GIỮ NGUYÊN NAVIGATION TỪ TRANG CHỦ -->
+    <nav>
+        <ul class="container">
+            <li><a href="index.html">Trang chủ</a></li>
+			<li><a href="gioithieu.html">Giới thiệu</a></li>
+            <li><a href="sanpham.html">Sản phẩm</a></li>
+            <li><a href="khuyenmai.html">Khuyến mãi</a></li>
+            <li><a href="tintuc.html" class="active">Tin tức</a></li>
+            <li><a href="lienhe.html">Liên hệ</a></li>
+        </ul>
+    </nav>
+
+    <!-- PHẦN NỘI DUNG CHÍNH CỦA TRANG TIN TỨC (Chia làm 2 cột) -->
+    <main class="container news-page-layout">
+        
+        <!-- Cột bên trái: Danh sách bài viết mới -->
+        <section class="news-list">
+            <h2 class="page-title">Tin tức & Bí quyết làm bánh</h2>
+
+            <!-- Bài viết 1 -->
+            <article class="news-item">
+                <div class="news-img">
+                    <img src="images/bo.jpg" alt="Bí quyết làm bánh sừng bò">
+                </div>
+                <div class="news-text">
+                    <span class="news-date">📅 05/06/2026 | Tác giả: Sindy Chef</span>
+                    <h3><a href="#">Bí quyết tạo nên lớp vỏ giòn rụm của Bánh Sừng Bò Pháp tại Sindy Bakery</a></h3>
+                    <p class="news-summary">Làm sao để bánh sừng bò (Croissant) có hàng trăm lớp bột mỏng xếp chồng lên nhau và giòn tan khi cắn vào? Cùng khám phá công thức ủ bột lạnh độc quyền của tiệm bánh chúng tôi...</p>
+                    <a href="#" class="read-more">Đọc tiếp &raquo;</a>
+                </div>
+            </article>
+
+            <!-- Bài viết 2 -->
+            <article class="news-item">
+                <div class="news-img">
+                    <img src="images/kem.jpg" alt="Xu hướng bánh kem 2026">
+                </div>
+                <div class="news-text">
+                    <span class="news-date">📅 02/06/2026 | Tác giả: Sindy Bakery</span>
+                    <h3><a href="#">Top 5 xu hướng trang trí bánh kem sinh nhật được yêu thích nhất năm 2026</a></h3>
+                    <p class="news-summary">Năm nay, các mẫu bánh kem tối giản phong cách Hàn Quốc và bánh kem sử dụng hoa tươi tự nhiên đang chiếm trọn trái tim của khách hàng. Hãy cùng điểm qua các mẫu bánh hot nhất...</p>
+                    <a href="#" class="read-more">Đọc tiếp &raquo;</a>
+                </div>
+            </article>
+
+            <!-- Bài viết 3 -->
+            <article class="news-item">
+                <div class="news-img">
+                    <img src="images/ca.jpg" alt="Chọn bánh cho bé">
+                </div>
+                <div class="news-text">
+                    <span class="news-date">📅 28/05/2026 | Tác giả: Chuyên gia Dinh dưỡng</span>
+                    <h3><a href="#">Mách mẹ cách chọn bánh ngọt ít đường, an toàn cho sức khỏe của bé yêu</a></h3>
+                    <p class="news-summary">Bánh ngọt luôn là món khoái khẩu của trẻ nhỏ, nhưng làm sao để chọn được loại bánh vừa ngon vừa không gây sâu răng hay béo phì? Sindy Bakery sẽ gợi ý cho bạn các dòng bánh sử dụng đường ăn kiêng...</p>
+                    <a href="#" class="read-more">Đọc tiếp &raquo;</a>
+                </div>
+            </article>
+
+            <!-- Thanh phân trang giống trang sản phẩm -->
+            <div class="pagination">
+                <a href="#" class="page-num active">1</a>
+                <a href="#" class="page-num">2</a>
+                <a href="#" class="page-num">&raquo;</a>
+            </div>
+        </section>
+
+        <!-- Cột bên phải: Thanh Sidebar tin đọc nhiều -->
+        <aside class="news-sidebar">
+            <div class="sidebar-box">
+                <h3 class="sidebar-title">Bài viết nổi bật</h3>
+                <ul class="trending-posts">
+                    <li>
+                        <a href="#">Ưu đãi đặc biệt khi đặt bánh cưới sớm trước 1 tháng</a>
+                    </li>
+                    <li>
+                        <a href="#">Câu chuyện thương hiệu: Hành trình 5 năm thắp lửa đam mê của Sindy Bakery</a>
+                    </li>
+                    <li>
+                        <a href="#">Hướng dẫn cách bảo quản bánh kem trong tủ lạnh lên đến 3 ngày vẫn ngon</a>
+                    </li>
+                </ul>
+            </div>
+
+           <div class="sidebar-box">
+    <h3 class="sidebar-title">Đăng ký nhận tin</h3>
+    <p style="font-size: 0.9rem; color: #666; margin-bottom: 15px;">Để lại email để nhận ngay công thức làm bánh hằng tuần và voucher giảm giá 10%!</p>
+    
+    <div class="subscribe-form">
+        <input type="email" id="subscribe-email" placeholder="Email của bạn...">
+        <button onclick="submitSubscribe()">Đăng ký</button>
+    </div>
+</div>
+        </aside>
+
+    </main>
+
+    <!-- GIỮ NGUYÊN FOOTER TỪ TRANG CHỦ -->
+    <div id="loginModal" class="auth-modal" style="display: none;">
+    <div class="auth-modal-box">
+        <span class="close-auth" onclick="closeLogin()">&times;</span>
+        <h3>Đăng Nhập Thành Viên</h3>
+        <form onsubmit="handleLogin(event)">
+            <div class="auth-group">
+                <label>Tên tài khoản hoặc Email:</label>
+                <input type="text" id="login-user" placeholder="Nhập email của bồ..." required>
+            </div>
+            <div class="auth-group">
+                <label>Mật khẩu:</label>
+                <input type="password" id="login-pass" placeholder="Nhập mật khẩu..." required>
+            </div>
+            <button type="submit" class="auth-btn">Đăng Nhập Ngay</button>
+        </form>
+        <p class="auth-switch">Chưa có tài khoản? <a href="#" onclick="alert('Tính năng đăng ký đang bảo trì!')">Đăng ký ngay</a></p>
+    </div>
+</div>
+	<footer>
+		<footer>
+        <div class="container footer-grid-main">
+            
+            <div class="footer-col">
+                <h3>VỀ CHÚNG TÔI</h3>
+                <p class="footer-about">Chào mừng bạn đến với Sindy Bakery - "ngôi nhà hương vị" dành cho những tâm hồn yêu bánh. Chúng tôi theo đuổi những chiếc bánh thơm ngon, cân bằng vị ngọt, tôn vinh nguyên liệu sạch bằng tinh thần sáng tạo và sự chỉn chu trong từng chi tiết nhỏ.</p>
+                
+                <h4>HÌNH THỨC THANH TOÁN</h4>
+                <div class="payment-methods">
+                    <span class="pay-icon">💵 Tiền mặt</span>
+                    <span class="pay-icon">🏦 Chuyển khoản</span>
+                    <span class="pay-icon">💳 Visa / Master</span>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>THÔNG TIN</h3>
+                <p style="font-size: 0.9rem; margin-bottom: 15px; opacity: 0.8;">Công ty Cổ phần Sindy Bakery chuyên sản xuất và cung cấp các dòng bánh tươi và quà tặng cao cấp, hướng đến trải nghiệm vị giác tinh tế.</p>
+                
+                <ul class="footer-contact-list">
+                    <li>📍 123 Đường 30/4, Phường Rạch Dừa, TP.HCM</li>
+                    <li>⏰ 8h - 22h (Từ Thứ 2 đến Chủ Nhật)</li>
+                    <li>📞 1800 1057 (Miễn phí cuộc gọi)</li>
+                    <li>✉️ contact@sindybakery.com.vn</li>
+                </ul>
+
+                <h4>THEO DÕI CHÚNG TÔI</h4>
+                <div class="social-icons">
+                    <a href="#" class="social-item">🔵 Facebook</a>
+                    <a href="#" class="social-item">🔴 Instagram</a>
+                    <a href="#" class="social-item">⚫ TikTok</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h3>CHÍNH SÁCH VÀ HƯỚNG DẪN</h3>
+                <ul class="footer-links-list">
+                    <li><a href="#">Chính sách Hỗ trợ Khách hàng</a></li>
+                    <li><a href="#">Chính sách Khách hàng thân thiết</a></li>
+                    <li><a href="#">Chính sách Bảo mật</a></li>
+                    <li><a href="#">Hướng dẫn về Sản phẩm</a></li>
+                    <li><a href="#">Hướng dẫn Đặt hàng & Thanh toán</a></li>
+                    <li><a href="#">Hướng dẫn Giao hàng</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-copyright">
+            <p>Bản quyền thuộc về <strong>Sindy Bakery</strong>.</p>
+        </div>
+    </footer>
+		
+        <p>&copy; Đào Thanh Thanh CD25TKDH</p>
+    </footer>
+	<script>
+        // 1. XỬ LÝ TÌM KIẾM
+        function executeSearch() {
+            var keyword = document.getElementById("search-input").value.trim();
+            if (keyword === "") {
+                alert("Vui lòng nhập tên loại bánh bạn muốn tìm kiếm nhé!");
+            } else {
+                // Giả lập tìm kiếm: Chuyển hướng sang trang sản phẩm kèm thông báo
+                alert("Hệ thống đang tìm các sản phẩm liên quan đến: '" + keyword + "'\n(Chức năng này sẽ kết nối với dữ liệu thật khi hoàn thiện)");
+                window.location.href = "sanpham.html?search=" + encodeURIComponent(keyword);
+            }
+        }
+        
+        // Hỗ trợ nhấn nút Enter trong ô tìm kiếm cũng chạy luôn
+        document.getElementById("search-input").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                executeSearch();
+            }
+        });
+
+        // 2. XỬ LÝ HIỆN/ẨN BẢNG ĐĂNG NHẬP
+        function openLogin(e) {
+            e.preventDefault(); // Ngăn trang web bị cuộn lên đầu
+            document.getElementById("loginModal").style.display = "flex";
+        }
+
+        function closeLogin() {
+            document.getElementById("loginModal").style.display = "none";
+        }
+        
+        function submitLogin() {
+            alert("Đăng nhập thành công! Chào mừng bạn đến với Sindy Bakery.");
+            closeLogin();
+        }
+
+        // 3. XỬ LÝ GIỎ HÀNG (Bấm thử vào nút Mua ngay ở trang sản phẩm)
+        // Đoạn này giúp khi bấm "Mua ngay" ở các trang, giỏ hàng tự tăng số lượng
+        var cartCount = 0;
+        document.addEventListener("click", function(e) {
+            if (e.target && e.target.tagName === "BUTTON" && e.target.textContent === "Mua ngay") {
+                cartCount++;
+                var cartLink = document.getElementById("cart-total");
+                cartLink.textContent = "Giỏ hàng (" + cartCount + ")";
+                
+                // Hiệu ứng nhấp nháy giỏ hàng cho đẹp
+                cartLink.classList.add("cart-bounce");
+                setTimeout(function() {
+                    cartLink.classList.remove("cart-bounce");
+                }, 300);
+            }
+        });
+
+        function viewCart(e) {
+            e.preventDefault();
+            alert("Bạn đang có " + cartCount + " sản phẩm trong giỏ hàng. Nhấn Tiến hành thanh toán nhé!");
+        }
+		// 4. XỬ LÝ ĐĂNG KÝ NHẬN TIN EMAIL
+function submitSubscribe() {
+    // Lấy giá trị email người dùng nhập vào và xóa khoảng trắng thừa
+    var emailInput = document.getElementById("subscribe-email").value.trim();
+    
+    // Kiểm tra nếu người dùng bỏ trống
+    if (emailInput === "") {
+        alert("Bạn ơi, vui lòng nhập địa chỉ email trước khi bấm Đăng ký nhé!");
+        return;
+    }
+    
+    // Đoạn code kiểm tra định dạng email có chuẩn không (phải có chữ, dấu @ và đuôi tên miền)
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailInput)) {
+        alert("Email không hợp lệ rồi bồ ơi! Bạn kiểm tra lại xem có thiếu dấu '@' hoặc đuôi '.com' không nhé.");
+        return;
+    }
+    
+    // Nếu mọi thứ hợp lệ, thông báo thành công và xóa chữ trong ô nhập
+    alert("🎉 Đăng ký thành công!\nSINDY BAKERY đã ghi nhận email: " + emailInput + "\nVoucher giảm giá 10% đang được gửi tới hộp thư của bạn!");
+    document.getElementById("subscribe-email").value = ""; // Xóa sạch ô nhập để khách hàng biết đã gửi xong
+}
+		// DÁN THÊM ĐOẠN NÀY VÀO TRONG THẺ <SCRIPT> CỦA TRANG SANPHAM.HTML
+function openLogin() {
+    document.getElementById("loginModal").style.display = "flex";
+}
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+function handleLogin(event) {
+    event.preventDefault();
+    const user = document.getElementById("login-user").value;
+    alert("🍪 Sindy Bakery thông báo: Chào mừng bồ [" + user + "] đã đăng nhập thành công!");
+    closeLogin();
+}
+		
+		// --- ĐOẠN JS ĐIỀU KHIỂN CHATBOT THÔNG MINH ---
+
+// 1. Hàm bật/tắt hộp chat
+function toggleChat() {
+    var chatBox = document.getElementById("chatBox");
+    // Nếu đang ẩn thì hiện, đang hiện thì ẩn
+    if (chatBox.style.display === "none" || chatBox.style.display === "") {
+        chatBox.style.display = "flex";
+        // Ẩn số 1 tin nhắn chưa đọc đi khi người dùng đã mở xem
+        var badge = document.querySelector('.chatbot-toggle .badge');
+        if(badge) badge.style.display = 'none';
+    } else {
+        chatBox.style.display = "none";
+    }
+}
+
+// 2. Hàm khi người dùng gõ tin nhắn tự do và bấm GỬI
+function sendMessage() {
+    var input = document.getElementById("chatInput");
+    var text = input.value.trim();
+    if (text === "") return;
+
+    // Hiển thị tin nhắn của người dùng lên màn hình chat
+    appendMessage(text, "user-msg");
+    input.value = ""; // Xóa chữ trong ô nhập
+
+    // Tạo hiệu ứng bot đang suy nghĩ một chút (nhìn cho thật)
+    setTimeout(function() {
+        generateBotReply(text);
+    }, 600);
+}
+
+// Hỗ trợ gõ tin nhắn xong nhấn Enter gửi luôn cho nhanh
+document.getElementById("chatInput").addEventListener("keypress", function(e) {
+    if (e.key === "Enter") sendMessage();
+});
+
+// 3. Hàm khi người dùng bấm vào các CÂU HỎI GỢI Ý CÓ SẴN
+function askBot(questionText) {
+    appendMessage(questionText, "user-msg");
+    setTimeout(function() {
+        generateBotReply(questionText);
+    }, 500);
+}
+
+// Hàm phụ để in tin nhắn lên màn hình
+function appendMessage(text, className) {
+    var chatBody = document.getElementById("chatBody");
+    var msgDiv = document.createElement("div");
+    msgDiv.className = "msg " + className;
+    msgDiv.textContent = text;
+    chatBody.appendChild(msgDiv);
+    
+    // Tự động cuộn hộp chat xuống dưới cùng khi có tin nhắn mới
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+// 4. KỊCH BẢN TRẢ LỜI TỰ ĐỘNG CỦA SINDY BOT
+function generateBotReply(userText) {
+    var reply = "";
+    var textLower = userText.toLowerCase();
+
+    // Phân tích từ khóa trong câu hỏi của khách để trả lời chuẩn xác
+    if (textLower.includes("menu") || textLower.includes("loại bánh") || textLower.includes("bánh nào")) {
+        reply = "🍰 Tiệm em có đầy đủ các dòng: Bánh kem sinh nhật thiết kế riêng, Bánh sừng bò Pháp giòn rụm, Cupcake, Macaron và cả bánh ăn kiêng ít đường nữa ạ! Bạn có thể xem chi tiết tại trang Sản Phẩm nhé!";
+    } 
+    else if (textLower.includes("ship") || textLower.includes("giao hàng") || textLower.includes("vận chuyển")) {
+        reply = "🛵 Sindy Bakery nhận ship bánh hỏa tốc trong nội thành bán kính 10km ạ. Đặc biệt đơn hàng trên 300k sẽ được Freeship hoàn toàn nha!";
+    } 
+    else if (textLower.includes("bảo quản") || textLower.includes("để được mấy ngày") || textLower.includes("hạn dùng")) {
+        reply = "❄️ Bánh kem tươi bên em ngon nhất là dùng ngay trong ngày, hoặc bảo quản tủ mát được từ 2 - 3 ngày ạ. Còn các dòng bánh mì khô thì để nhiệt độ phòng được 2 ngày nha bồ.";
+    } 
+    else if (textLower.includes("khuyến mãi") || textLower.includes("giảm giá") || textLower.includes("voucher")) {
+        reply = "🎉 Hiện tại tiệm đang có chương trình giảm 30% cho bánh kem vào cuối tuần và tặng voucher 10% khi đăng ký email ở trang Tin Tức đó ạ. Bạn đừng bỏ lỡ nhé!";
+    }
+    else {
+        // Câu trả lời mặc định nếu khách gõ nội dung nằm ngoài kịch bản
+        reply = "🤖 Dạ, yêu cầu của bạn đã được chuyển tới nhân viên tư vấn của tiệm. Sindy Bakery sẽ liên hệ trực tiếp phản hồi cho bạn qua tin nhắn hoặc hotline ngay nha!";
+    }
+
+    appendMessage(reply, "bot-msg");
+}
+    </script>
+	<div class="chatbot-toggle" onclick="toggleChat()">
+        💬 <span class="badge">1</span>
+    </div>
+
+    <div id="chatBox" class="chatbot-box">
+        <div class="chat-header">
+            <h3>🍰 Sindy Bot Trợ Lý</h3>
+            <span class="close-chat" onclick="toggleChat()">&times;</span>
+        </div>
+        
+        <div id="chatBody" class="chat-body">
+            <div class="msg bot-msg">Xin chào! Sindy Bakery có thể giúp gì cho bạn hôm nay ạ? Chúc bạn một ngày ngọt ngào! 🥰</div>
+        </div>
+        
+        <div class="chat-suggestions">
+            <button onclick="askBot('Tiệm có những loại bánh nào?')">🎂 Xem menu bánh</button>
+            <button onclick="askBot('Có giao hàng tận nơi không?')">🛵 Ship hàng</button>
+            <button onclick="askBot('Bánh kem để được mấy ngày?')">❄️ Bảo quản bánh</button>
+        </div>
+
+        <div class="chat-footer">
+            <input type="text" id="chatInput" placeholder="Nhập tin nhắn của bạn...">
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+    </div>
+
+</body>
+</html>
